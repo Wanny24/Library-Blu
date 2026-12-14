@@ -188,7 +188,7 @@ final class AdminController {
                 case "reject" -> false;
                 default -> throw new Library.Rule("Pilih keputusan verifikasi.");
             };
-            library.reviewVerification(form.getOrDefault("id", ""), form.getOrDefault("requestId", ""), approved);
+            library.reviewVerification(session.user().key(), form.getOrDefault("id", ""), form.getOrDefault("requestId", ""), approved);
             return approved ? "Verifikasi disetujui. Anggota dapat meminjam buku."
                     : "Verifikasi ditolak. Anggota dapat mengajukan ulang.";
         });
@@ -198,7 +198,7 @@ final class AdminController {
     ResponseEntity<String> payFine(@RequestAttribute("session") Session session, @RequestAttribute("form") Map<String, String> form)
             throws IOException {
         return submit(sessions, session, "/admin/fines", () -> {
-            library.payFine(form.getOrDefault("id", ""));
+            library.payFine(session.user().key(), form.getOrDefault("id", ""));
             return "Pembayaran denda dikonfirmasi.";
         });
     }
@@ -207,7 +207,7 @@ final class AdminController {
     ResponseEntity<String> reviewSuggestion(@RequestAttribute("session") Session session, @RequestAttribute("form") Map<String, String> form)
             throws IOException {
         return submit(sessions, session, "/admin/suggestions", () -> {
-            library.review(form.getOrDefault("id", ""), form.getOrDefault("decision", ""));
+            library.review(session.user().key(), form.getOrDefault("id", ""), form.getOrDefault("decision", ""));
             return "Status usulan diperbarui.";
         });
     }
@@ -242,7 +242,7 @@ final class AdminController {
     private ResponseEntity<String> confirmReturn(Session session, Map<String, String> form, boolean inPerson, String next)
             throws IOException {
         return submit(sessions, session, next, () -> {
-            library.confirmReturn(form.getOrDefault("id", ""), inPerson);
+            library.confirmReturn(session.user().key(), form.getOrDefault("id", ""), inPerson);
             return "Pengembalian dikonfirmasi. Stok tersedia sudah diperbarui.";
         });
     }
