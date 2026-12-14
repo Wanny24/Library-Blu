@@ -1,0 +1,7 @@
+.git/
+.railway/
+build/
+target/
+data/
+.env
+.env.*
